@@ -38,15 +38,15 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\orquestacion\lanzar-nube
 
 Para una ronda de revisión, sumá `-Base <rama de la PR>`.
 
-**Seguir:** el avance se ve en GitHub. Corré
-`bash .claude/skills/orquestacion/vigia.sh <hora-del-lanzamiento-en-UTC>` (por ejemplo
-`2026-11-10T14:00:00Z`; las ramas anteriores se ignoran) dentro de un `Monitor`: avisa cada commit de
-las ramas `claude/…`, cada PR que se abre o se cierra, y una rama quieta más de 45 minutos. El
-`Monitor` vence a los 30 minutos como mucho: rearmalo con la misma hora. Avisa solo la cabeza de cada
-push: antes de concluir que falta un commit, mirá el `git log` de la rama. `ListAgents` muestra el
-estado de cada sesión en la nube; "waiting on a human" puede ser un turno terminado o una sesión
-cortada, y lo aclara la rama. Para mandarle algo a una que sigue viva:
-`claude -p "<mensaje>" --cloud <id-de-la-sesión>`.
+**Seguir:** el avance se ve en GitHub. Corré `bash .claude/skills/orquestacion/vigia.sh
+<hora-del-lanzamiento-en-UTC>` (por ejemplo `2026-11-10T14:00:00Z`; las ramas anteriores se ignoran)
+dentro de un `Monitor`: avisa cada commit de las ramas `claude/…`, cada PR que se abre o se cierra,
+y una rama quieta más de 45 minutos. El `Monitor` vence a los 30 minutos como mucho: rearmalo con la
+misma hora. Al rearmarlo repite lo ya avisado, y no avisa una PR que se cerró entre las dos
+corridas: mirá `gh pr list --state all`. Avisa solo la cabeza de cada push: antes de concluir que
+falta un commit, mirá el `git log` de la rama. `ListAgents` muestra el estado de cada sesión en la
+nube; "waiting on a human" puede ser un turno terminado o una sesión cortada, y lo aclara la rama.
+Para mandarle algo a una que sigue viva: `claude -p "<mensaje>" --cloud <id-de-la-sesión>`.
 
 **Retomar una sesión cortada:** lanzá otra cuyo prompt diga que haga
 `git reset --hard origin/<rama vieja>` en su rama asignada y siga desde ahí. La PR nombra las dos

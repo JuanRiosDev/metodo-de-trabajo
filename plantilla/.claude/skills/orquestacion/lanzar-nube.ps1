@@ -10,7 +10,7 @@ Uso:
     -ArchivoFicha .docs/tareas/P28-paginacion.md -Modelo <ID> `
     [-Base claude/p28-paginacion-abc123] [-Salida C:\carpeta] [-SoloGenerar]
 
--Modelo: el ID exacto que dice "Modelos" en CLAUDE.md.
+-Modelo: un ID exacto de "Modelos" en el CLAUDE.md del repo; con otro, corta sin abrir nada.
 -Base: para una ronda de revision, la rama de la PR revisada (sin origin/).
 -SoloGenerar: escribe el lanzador y no lo abre.
 #>
@@ -39,6 +39,10 @@ function ConvertTo-Ascii([string]$texto) {
 }
 
 $Repo = (Resolve-Path $Repo).Path
+$reglas = Join-Path $Repo 'CLAUDE.md'
+if (-not (Test-Path $reglas) -or -not [IO.File]::ReadAllText($reglas).Contains('`' + $Modelo + '`')) {
+  throw "El modelo $Modelo no esta en 'Modelos' de $reglas"
+}
 # Rama principal del repo (main o master): la que origin dice hoy, si no la que quedo registrada (si
 # existe), y si no main. El fetch va antes: set-head -a solo funciona si la rama nueva ya esta en
 # origin/. Sin red o sin git en el PATH de PowerShell, cae en lo siguiente en vez de cortar.

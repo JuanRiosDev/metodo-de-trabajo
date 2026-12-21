@@ -1,7 +1,7 @@
 # <ID> — decisiones
 
-> Sesión de <Claude Code en la nube | Claude Code local | Codex>, modelo <modelo exacto>, esfuerzo
-> <nivel>, <AAAA-MM-DD>:
+> Sesión de <Claude Code en la nube | Claude Code local | Codex>, modelo <modelo exacto; si cambió,
+> cada uno y desde qué commit>, esfuerzo <nivel>, <AAAA-MM-DD>:
 > <enlace a la sesión>. Rama `<rama>`, desde `<base>` (`<sha corto>`).
 > Ficha: `.docs/tareas/<ID>-<tema>.md`.
 

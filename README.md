@@ -21,7 +21,7 @@ proyecto quedó afuera: en su lugar hay marcas `COMPLETAR` que se llenan con el 
 5. **Olas** de hasta dos sesiones en la nube, más una tarea para Codex (que no gasta el límite de
    Claude), con zonas que no se pisan y los arreglos chicos juntos.
 6. **El modelo por lo que pide la tarea, no por ahorrar:** Opus por defecto, Fable para lo más
-   difícil si el plan lo tiene, Sonnet como segundo revisor si no hay Codex ni Fable, esfuerzo
+   difícil si el plan lo tiene, Sonnet solo como revisor, esfuerzo
    `high`. El plan se anota en `CLAUDE.md` y las reglas dependen de él. Codex programa lo que se le
    delega y Claude lo revisa.
 7. **Compuerta** antes de cada merge: revisión verificada de un modelo distinto del que escribió
@@ -132,4 +132,5 @@ Cuando un proyecto paga una trampa nueva o mejora un paso, traelo acá: a la ski
 `plantilla/` y, si cambia el método, a "El método en una página". Cuando sale un modelo nuevo, los IDs
 se cambian en "Modelos" de `plantilla/CLAUDE.md`, y la versión mínima de Claude Code, acá y en el paso
 "Modelos" de `adoptar-metodo`. Los repos ya instalados no se actualizan solos: se copia el archivo
-cambiado. Ver `CLAUDE.md` de esta carpeta.
+cambiado, salvo los que `/adoptar-metodo` llenó (`CLAUDE.md`, `ROADMAP.md`, `compuerta.pasos` y el hook
+de la nube), donde se edita a mano solo la parte que cambió. Ver `CLAUDE.md` de esta carpeta.

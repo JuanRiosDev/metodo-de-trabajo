@@ -58,8 +58,8 @@ Guardalo en `audits/security-audit-<YYYY-MM-DD>.md` (creá `audits/` si falta; s
 `.gitignore`). Si corrés como subagente sin permiso de escritura, devolvé el informe entero en tu
 respuesta y quien coordina lo guarda.
 
-Encabezado: fecha, commit auditado (`git rev-parse --short HEAD`), alcance y una tabla-resumen por
-severidad. Un bloque por hallazgo:
+Encabezado: fecha, commit auditado (`git rev-parse --short HEAD`), modelo que auditó, alcance y una
+tabla-resumen por severidad. Un bloque por hallazgo:
 
 ```markdown
 ## [SEVERIDAD] Título corto del hallazgo

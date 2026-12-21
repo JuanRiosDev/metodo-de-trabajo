@@ -65,16 +65,17 @@ Vale para las sesiones en la nube, los subagentes, las auditorías y lo que se d
 - **Fable** (`claude-fable-5-2`), si el plan lo tiene, para lo más difícil: la invariante crítica,
   concurrencia, una migración grande, una tarea que no entra en una sentada, o lo que falló dos rondas
   con Opus. Sin Fable en el plan, todo esto va con Opus.
-- **Sonnet** (`claude-sonnet-5-6`) revisa en la compuerta lo que escribió Opus cuando no hay Codex ni
-  Fable. Para programar, solo si el usuario lo pide.
+- **Sonnet** (`claude-sonnet-5-6`) como revisor, cuando la skill `compuerta` lo elige. Para programar,
+  solo si el usuario lo pide.
 - **Codex**, si hay: programa lo que se le delega (skill `delegar-codex`) y revisa en la compuerta lo
   que escribió Claude. Gasta el límite de ChatGPT, no el de Claude. Su modelo más capaz y el esfuerzo
   `high` van en `~/.codex/config.toml` (`model` y `model_reasoning_effort`).
 - **Esfuerzo** `high` también en Claude: lo fija `.claude/settings.json` para las sesiones del repo,
   locales y en la nube.
 - **Cambio de modelo a mitad de camino:** los filtros de cualquiera de los tres (sobre todo los de
-  ciberseguridad) pueden pasar la sesión a un modelo anterior, y ahí se queda hasta un `/model`. La PR
-  o el informe dice qué modelo terminó el trabajo.
+  ciberseguridad) pueden pasar la sesión a un modelo anterior, y ahí se queda hasta un `/model`. El
+  encabezado del archivo de decisiones (o del informe) nombra cada modelo que trabajó y desde qué
+  commit: de ahí sale quién puede revisar.
 
 ## Convenciones
 

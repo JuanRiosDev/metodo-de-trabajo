@@ -19,8 +19,8 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 
 ## Pasos
 
-1. **Revisión** de un modelo distinto del que escribió la PR (lo dice el encabezado de su archivo de
-   decisiones):
+1. **Revisión** de un modelo que no haya escrito nada de la PR (el encabezado de su archivo de
+   decisiones nombra a todos los que escribieron):
    - `/code-review high --include-nits`, o `xhigh --include-nits` si toca la invariante crítica de
      `CLAUDE.md`, auth o permisos. Sin `--include-nits` los hallazgos menores no salen, y no llegan a
      la tabla de deuda.
@@ -29,8 +29,10 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
      `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>` y
      `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`,
      con el foco en la invariante crítica si la toca y en lo que la PR dice cerrar.
-   - Si la escribió Claude y no hay Codex, también la revisión de un subagente con otro modelo de
-     "Modelos": si la escribió Opus, Fable o, sin Fable en el plan, Sonnet; si la escribió otro, Opus.
+   - Si la escribió Claude y no hay Codex, también la de un subagente con el primero de estos modelos
+     que no haya escrito nada de la PR: Fable (si el plan lo incluye sin gastar créditos de uso), Opus,
+     Sonnet. Lee `gh pr diff <pr>` y un clon como el de arriba, sin checkout en el repo, con el mismo
+     foco que tendría Codex.
 
    Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también
@@ -43,7 +45,8 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 4. **Combinación con `main`**, sin checkout ni worktree (los hooks de git del repo pueden correr al
    cambiar de rama, también dentro de un worktree):
    `bash .claude/skills/compuerta/combinacion.sh <rama> <carpeta-en-el-scratchpad>`. Imprime el
-   árbol combinado: anotalo. La primera vez, instalá las dependencias en esa carpeta.
+   árbol combinado: anotalo. La primera vez, instalá las dependencias en esa carpeta y copiá los
+   `.env` del repo sin imprimirlos.
 5. **Batería** sobre esa carpeta:
    `bash .claude/skills/compuerta/compuerta.sh <carpeta> <carpeta-de-logs>`, con los pasos de
    `compuerta.pasos` (los del CI, con la integración dos veces). Una sola batería a la vez.
