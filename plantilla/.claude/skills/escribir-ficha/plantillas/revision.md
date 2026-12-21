@@ -5,8 +5,8 @@ está en `main`. `CLAUDE.md` dice cómo correr el proyecto, las convenciones y c
 en la nube. Leé `.docs/tareas/<ID>-decisiones.md` antes de empezar: no se afloja nada de lo que cerró
 <ID>.
 
-- **Base:** la rama de la #<NN>, `<rama>` (`<sha corto>`), no `origin/main`. Creá tu rama desde
-  `origin/<rama>`. No pushees a esa rama ni le mergees `main`.
+- **Base:** la rama de la #<NN>, `<rama>` (`<sha corto>`), no `origin/main`. Tu rama es la
+  que te asigne la plataforma, y sale de `origin/<rama>`. No pushees a `<rama>` ni le mergees `main`.
 - **Esta ficha no está en `main`:** está en la rama `docs/ficha-<id>-<n>`. Traela con
   `git fetch origin docs/ficha-<id>-<n>` y
   `git checkout origin/docs/ficha-<id>-<n> -- .docs/tareas/<ID>.<n>-revision-pr<NN>.md`, y metela en

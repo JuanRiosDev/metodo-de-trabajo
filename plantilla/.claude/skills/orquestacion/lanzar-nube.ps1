@@ -7,9 +7,10 @@ El prompt se escribe en ASCII (sin tildes) y el lanzador con BOM, para que Power
 Uso:
   powershell -ExecutionPolicy Bypass -File lanzar-nube.ps1 -Repo C:\ruta\repo -Id P.28 `
     -Tema "que ningun listado traiga todo" -RamaFicha docs/ficha-p28 `
-    -ArchivoFicha .docs/tareas/P28-paginacion.md -Modelo claude-opus-5-5 `
+    -ArchivoFicha .docs/tareas/P28-paginacion.md -Modelo <ID> `
     [-Base claude/p28-paginacion-abc123] [-Salida C:\carpeta] [-SoloGenerar]
 
+-Modelo: el ID exacto que dice "Modelos" en CLAUDE.md.
 -Base: para una ronda de revision, la rama de la PR revisada (sin origin/).
 -SoloGenerar: escribe el lanzador y no lo abre.
 #>
@@ -19,8 +20,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Tema,
   [Parameter(Mandatory = $true)][string]$RamaFicha,
   [Parameter(Mandatory = $true)][string]$ArchivoFicha,
-  [ValidateSet('claude-sonnet-5-5', 'claude-opus-5-5', 'claude-fable-5-2')]
-  [string]$Modelo = 'claude-opus-5-5',
+  [Parameter(Mandatory = $true)][ValidatePattern('^claude-[a-z]+(-[0-9]+)+$')][string]$Modelo,
   [string]$Base = '',
   [string]$Salida = $env:TEMP,
   [switch]$SoloGenerar

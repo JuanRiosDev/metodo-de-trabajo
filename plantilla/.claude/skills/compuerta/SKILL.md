@@ -21,14 +21,18 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 
 1. **Revisión** de un modelo distinto del que escribió la PR (lo dice el encabezado de su archivo de
    decisiones):
-   - `/code-review high`, o `xhigh` si toca la invariante crítica de `CLAUDE.md`, auth o permisos.
+   - `/code-review high --include-nits`, o `xhigh --include-nits` si toca la invariante crítica de
+     `CLAUDE.md`, auth o permisos. Sin `--include-nits` los hallazgos menores no salen, y no llegan a
+     la tabla de deuda.
    - Si la escribió Claude y hay Codex ("Modelos" en `CLAUDE.md`), también la revisión adversarial
      de Codex, sobre un clon de la rama y en segundo plano mientras corre la otra:
      `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>` y
      `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`,
      con el foco en la invariante crítica si la toca y en lo que la PR dice cerrar.
+   - Si la escribió Claude y no hay Codex, también la revisión de un subagente con otro modelo de
+     "Modelos": si la escribió Opus, Fable o, sin Fable en el plan, Sonnet; si la escribió otro, Opus.
 
-   Cada hallazgo, de Claude o de Codex, se verifica leyendo el código antes de actuar, y en ejecución
+   Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también
    `git diff --stat`: tokens, reportes de cobertura y builds no van.
 2. **Qué bloquea:** un Crítico, un Alto, o un Medio que rompe lo que la PR cierra. El resto va a la
@@ -68,4 +72,3 @@ Cada paso tiene su resultado en el comentario de la PR (o su motivo para no apli
 - **Cortar una batería en segundo plano** con `TaskStop` mata solo el paso en curso y el script sigue:
   buscá el proceso del script y sus hijos (`ps -ef | grep compuerta`) y matalos por PID antes de
   relanzar.
-- El `.env` de la carpeta de combinación se copia sin imprimirlo.

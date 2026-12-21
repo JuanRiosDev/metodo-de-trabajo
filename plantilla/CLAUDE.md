@@ -61,16 +61,20 @@ con sesión iniciada. Si el plan cambia, se cambia esta línea: las reglas de ab
 El modelo se elige por lo que pide la tarea, no por ahorrar: el límite del plan está para usarlo.
 Vale para las sesiones en la nube, los subagentes, las auditorías y lo que se delega a Codex.
 
-- **Opus** (`claude-opus-5-5`) por defecto.
+- **Opus** (`claude-opus-5-6`) por defecto, también para la auditoría de seguridad.
 - **Fable** (`claude-fable-5-2`), si el plan lo tiene, para lo más difícil: la invariante crítica,
   concurrencia, una migración grande, una tarea que no entra en una sentada, o lo que falló dos rondas
-  con Opus. Lo que sus filtros marcan (sobre todo ciberseguridad) pasa a otro modelo, así que la
-  auditoría de seguridad va con Opus. Sin Fable en el plan, todo esto va con Opus.
+  con Opus. Sin Fable en el plan, todo esto va con Opus.
+- **Sonnet** (`claude-sonnet-5-6`) revisa en la compuerta lo que escribió Opus cuando no hay Codex ni
+  Fable. Para programar, solo si el usuario lo pide.
 - **Codex**, si hay: programa lo que se le delega (skill `delegar-codex`) y revisa en la compuerta lo
   que escribió Claude. Gasta el límite de ChatGPT, no el de Claude. Su modelo más capaz y el esfuerzo
   `high` van en `~/.codex/config.toml` (`model` y `model_reasoning_effort`).
 - **Esfuerzo** `high` también en Claude: lo fija `.claude/settings.json` para las sesiones del repo,
   locales y en la nube.
+- **Cambio de modelo a mitad de camino:** los filtros de cualquiera de los tres (sobre todo los de
+  ciberseguridad) pueden pasar la sesión a un modelo anterior, y ahí se queda hasta un `/model`. La PR
+  o el informe dice qué modelo terminó el trabajo.
 
 ## Convenciones
 
@@ -108,8 +112,8 @@ sesión. Cuando te lanzan con una ficha de `.docs/tareas/`, la ficha es el pedid
   (`CLAUDE_CODE_REMOTE=true bash .claude/hooks/cloud-session-start.sh` lo rehace) y contalo en la PR.
   Compará también las versiones instaladas con el lockfile: el hook no siempre detecta dependencias
   viejas.
-- Trabajá en la rama que nombra la ficha, desde la base que dice la ficha, con commits chicos, y
-  pusheá después de cada uno: si la VM se recicla, lo no pusheado se pierde.
+- Trabajá en la rama que te asigna la plataforma (`claude/…`), desde la base que dice la ficha, con
+  commits chicos, y pusheá después de cada uno: si la VM se recicla, lo no pusheado se pierde.
 - El primer commit trae la ficha y su archivo de decisiones, encabezado por el modelo que corre la
   sesión y el enlace a ella: `https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}`.
   Ese enlace va también en la descripción de la PR.
