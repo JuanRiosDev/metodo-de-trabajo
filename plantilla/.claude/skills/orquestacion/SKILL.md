@@ -38,8 +38,8 @@ powershell -ExecutionPolicy Bypass -File .claude\skills\orquestacion\lanzar-nube
 
 Para una ronda de revisión, sumá `-Base <rama de la PR>`.
 
-**Seguir:** el avance se ve en GitHub. Corré `bash .claude/skills/orquestacion/vigia.sh
-<hora-del-lanzamiento-en-UTC>` (por ejemplo `2026-11-10T14:00:00Z`; las ramas anteriores se ignoran)
+**Seguir:** el avance se ve en GitHub. Corré
+`bash .claude/skills/orquestacion/vigia.sh <hora-del-lanzamiento-en-UTC>` (por ejemplo `2026-11-10T14:00:00Z`; las ramas anteriores se ignoran)
 dentro de un `Monitor`: avisa cada commit de las ramas `claude/…`, cada PR que se abre o se cierra,
 y una rama quieta más de 45 minutos. El `Monitor` vence a los 30 minutos como mucho: rearmalo con la
 misma hora. Al rearmarlo repite lo ya avisado, y no avisa una PR que se cerró entre las dos

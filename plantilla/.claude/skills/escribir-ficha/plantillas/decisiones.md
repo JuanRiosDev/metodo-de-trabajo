@@ -26,5 +26,5 @@ Cada punto trae lo que se eligió y por qué. La sección final tiene lo verific
 
 <!-- Cada ronda de revisión suma al final:
 ## <ID>.<n> — <título de la ronda>
-> Sesión …, modelo …, fecha, enlace, rama y base.
+> Sesión …, cada modelo que escribió, fecha, enlace, rama y base.
 (los mismos bloques: un punto por hallazgo, "verificado en esta sesión" y "sin probar") -->

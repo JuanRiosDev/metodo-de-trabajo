@@ -40,7 +40,11 @@ function ConvertTo-Ascii([string]$texto) {
 
 $Repo = (Resolve-Path $Repo).Path
 $reglas = Join-Path $Repo 'CLAUDE.md'
-if (-not (Test-Path $reglas) -or -not [IO.File]::ReadAllText($reglas).Contains('`' + $Modelo + '`')) {
+$seccion = ''
+if ((Test-Path $reglas) -and [IO.File]::ReadAllText($reglas) -match '(?ms)^## Modelos\s*$(.*?)(?=^## |\z)') {
+  $seccion = $Matches[1]
+}
+if (-not $seccion.Contains('`' + $Modelo + '`')) {
   throw "El modelo $Modelo no esta en 'Modelos' de $reglas"
 }
 # Rama principal del repo (main o master): la que origin dice hoy, si no la que quedo registrada (si

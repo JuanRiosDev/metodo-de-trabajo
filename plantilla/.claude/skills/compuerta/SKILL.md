@@ -19,20 +19,21 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 
 ## Pasos
 
-1. **Revisión** de un modelo que no haya escrito nada de la PR (el encabezado de su archivo de
-   decisiones nombra a todos los que escribieron):
-   - `/code-review high --include-nits`, o `xhigh --include-nits` si toca la invariante crítica de
+1. **Revisión**, con al menos un revisor que no haya escrito nada de la PR. Quién escribió lo dice el
+   archivo de decisiones, en su encabezado y en el de cada ronda; sin ese archivo, los
+   `Co-Authored-By` de los commits, y si no alcanza, el usuario.
+   - Siempre `/code-review high --include-nits <pr>`, o `xhigh` si toca la invariante crítica de
      `CLAUDE.md`, auth o permisos. Sin `--include-nits` los hallazgos menores no salen, y no llegan a
      la tabla de deuda.
-   - Si la escribió Claude y hay Codex ("Modelos" en `CLAUDE.md`), también la revisión adversarial
-     de Codex, sobre un clon de la rama y en segundo plano mientras corre la otra:
-     `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>` y
-     `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`,
-     con el foco en la invariante crítica si la toca y en lo que la PR dice cerrar.
-   - Si la escribió Claude y no hay Codex, también la de un subagente con el primero de estos modelos
-     que no haya escrito nada de la PR: Fable (si el plan lo incluye sin gastar créditos de uso), Opus,
-     Sonnet. Lee `gh pr diff <pr>` y un clon como el de arriba, sin checkout en el repo, con el mismo
-     foco que tendría Codex.
+   - Si Claude escribió algo, también la del primero de esta lista que no haya escrito nada: Codex (si
+     hay), Fable (si el plan lo incluye sin gastar créditos de uso), Opus, Sonnet. Si no queda
+     ninguno, la revisa una persona antes del merge.
+
+   Ese segundo revisor trabaja sobre un clon de la rama y en segundo plano, con el foco en la
+   invariante crítica si la PR la toca y en lo que la PR dice cerrar:
+   `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>`. Codex, con
+   `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`;
+   un modelo de Claude, como subagente de solo lectura.
 
    Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también

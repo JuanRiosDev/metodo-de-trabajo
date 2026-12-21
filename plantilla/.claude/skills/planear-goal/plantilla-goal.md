@@ -44,7 +44,7 @@ migración por ola como mucho. Los modelos, según "Modelos" en `CLAUDE.md`.
 
 ### Ola <N>
 
-- **<ID>, <tipo>, <Opus|Fable|Sonnet|Codex>:** <qué hace>. Cierra <D-NN…>. Zona: <carpetas>.
+- **<ID>, <tipo>, <Opus|Fable|Codex>:** <qué hace>. Cierra <D-NN…>. Zona: <carpetas>.
 - **<ID>, …**
 
 ### Cierre

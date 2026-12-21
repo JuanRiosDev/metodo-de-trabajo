@@ -38,7 +38,8 @@ dice si Codex está instalado y con sesión iniciada.
    - Corré vos la verificación de "Cómo entregar" en el clon: lo que dice Codex no es evidencia.
    - Lo que falta o está mal vuelve a Codex en el mismo hilo, con archivo y motivo:
      `bash .claude/skills/delegar-codex/codex.sh task --write --resume-last --cwd <carpeta> "<qué corregir>"`.
-     Tope de dos vueltas; lo que quede lo arreglás vos en el clon, con su commit.
+     Tope de dos vueltas; lo que quede lo arreglás vos en el clon, con su commit, y sumás tu modelo al
+     encabezado del archivo de decisiones.
 5. **PR:** `git -C <carpeta> push -u origin codex/<id>` y la PR contra la base con
    `.github/pull_request_template.md`. En "Sesión" va "Codex" con el ID de su sesión
    (`codex.sh result`), y en "Cómo se probó", lo que corriste vos en el paso 4.
