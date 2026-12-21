@@ -41,11 +41,11 @@ function ConvertTo-Ascii([string]$texto) {
 $Repo = (Resolve-Path $Repo).Path
 $reglas = Join-Path $Repo 'CLAUDE.md'
 $seccion = ''
-if ((Test-Path $reglas) -and [IO.File]::ReadAllText($reglas) -match '(?ms)^## Modelos\s*$(.*?)(?=^## |\z)') {
+if ((Test-Path $reglas) -and [IO.File]::ReadAllText($reglas) -match '(?ms)^#{2,4} Modelos\s*$(.*?)(?=^#{1,4} |\z)') {
   $seccion = $Matches[1]
 }
 if (-not $seccion.Contains('`' + $Modelo + '`')) {
-  throw "El modelo $Modelo no esta en 'Modelos' de $reglas"
+  throw "No encuentro el modelo $Modelo en una seccion titulada 'Modelos' de $reglas"
 }
 # Rama principal del repo (main o master): la que origin dice hoy, si no la que quedo registrada (si
 # existe), y si no main. El fetch va antes: set-head -a solo funciona si la rama nueva ya esta en
@@ -69,7 +69,8 @@ $prompt = "Ejecuta la tarea $Id ($Tema). La ficha NO esta en ${principal}: esta 
   "Traela con: git fetch origin $RamaFicha y luego git checkout origin/$RamaFicha -- $ArchivoFicha, " +
   "y metela en tu primer commit. La ficha es el pedido completo: $origen. No toques ROADMAP.md. " +
   "Hace commits chicos y pushea despues de cada uno. Segui CLAUDE.md para la entrega en la nube."
-$prompt = ConvertTo-Ascii $prompt
+# Sin comillas dobles: PowerShell 5.1 las pierde al pasar el prompt a claude.
+$prompt = (ConvertTo-Ascii $prompt) -replace '"', ''
 
 $nombre = 'nube-' + (($Id -replace '[^A-Za-z0-9]', '').ToLower()) + '.ps1'
 $archivo = Join-Path $Salida $nombre

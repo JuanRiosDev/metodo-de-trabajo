@@ -22,9 +22,10 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 1. **Revisión**, con al menos un revisor que no haya escrito nada de la PR. Quién escribió lo dice el
    archivo de decisiones, en su encabezado y en el de cada ronda; sin ese archivo, los
    `Co-Authored-By` de los commits, y si no alcanza, el usuario.
-   - Siempre `/code-review high --include-nits <pr>`, o `xhigh` si toca la invariante crítica de
-     `CLAUDE.md`, auth o permisos. Sin `--include-nits` los hallazgos menores no salen, y no llegan a
-     la tabla de deuda.
+   - Siempre `/code-review high --include-nits --include-pre-existing <pr>`, o `xhigh` si toca la
+     invariante crítica de `CLAUDE.md`, auth o permisos. Sin esas opciones, los hallazgos menores y los
+     bugs anteriores a la PR no salen, y no llegan a la tabla de deuda. Una lista larga puede venir
+     cortada: el límite deja afuera primero a los menores.
    - Si Claude escribió algo, también la del primero de esta lista que no haya escrito nada: Fable
      (si el plan lo incluye sin gastar créditos de uso), Opus, Sonnet. Si no queda ninguno, la revisa
      una persona antes del merge.
@@ -33,6 +34,8 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
    segundo plano, con el foco en la invariante crítica si la PR la toca y en lo que la PR dice
    cerrar:
    `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>`.
+   Revisa `git diff origin/<base de la PR>...HEAD` y dice con qué modelo terminó: si un filtro lo pasó
+   a uno que escribió la PR, la revisión se repite con el siguiente de la lista.
 
    Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también
@@ -41,7 +44,8 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
    tabla de deuda de `ROADMAP.md`, con su motivo en el `*-decisiones.md` de la tarea.
 3. **Rondas:** el arreglo de lo que bloquea va en una PR apilada (`<ID>.1`) sobre la rama de la PR,
    con su ficha de revisión (skill `escribir-ficha`), con **tope de dos rondas**. Lo que deja la
-   segunda lo arregla quien coordina en una `<ID>.3`, o va a la deuda.
+   segunda lo arregla quien coordina en una `<ID>.3`, sumando su modelo al archivo de decisiones, o va a
+   la deuda.
 4. **Combinación con `main`**, sin checkout ni worktree (los hooks de git del repo pueden correr al
    cambiar de rama, también dentro de un worktree):
    `bash .claude/skills/compuerta/combinacion.sh <rama> <carpeta-en-el-scratchpad>`. Imprime el

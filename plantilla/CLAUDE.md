@@ -113,7 +113,7 @@ sesión. Cuando te lanzan con una ficha de `.docs/tareas/`, la ficha es el pedid
 - Trabajá en la rama que te asigna la plataforma (`claude/…`), desde la base que dice la ficha, con
   commits chicos, y pusheá después de cada uno: si la VM se recicla, lo no pusheado se pierde.
 - El primer commit trae la ficha y su archivo de decisiones, encabezado por el modelo que corre la
-  sesión y el enlace a ella: `https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}`.
+  sesión (si cambia, sumá el nuevo, como dice "Modelos") y el enlace a ella: `https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}`.
   Ese enlace va también en la descripción de la PR.
 - Revisá la lista de archivos del diff antes de abrir la PR: tokens, reportes de cobertura y builds
   quedan fuera.

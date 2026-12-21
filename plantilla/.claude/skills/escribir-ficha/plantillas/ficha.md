@@ -9,8 +9,8 @@ de lo que cerraron <tareas anteriores>.">
 **Cierra:** <D-NN, D-NN y D-NN>.
 
 - **Rama:** la que te asigne la plataforma, desde `origin/main`.
-  **Decisiones:** `.docs/tareas/<ID>-decisiones.md`, encabezado con el modelo que corre la sesión y
-  el enlace a ella.
+  **Decisiones:** `.docs/tareas/<ID>-decisiones.md`, encabezado con cada modelo que escribió
+  (sumá el nuevo si cambia) y el enlace a la sesión.
 - **Esta ficha no está en `main`:** está en la rama `docs/ficha-<id>`. Traela con
   `git fetch origin docs/ficha-<id>` y
   `git checkout origin/docs/ficha-<id> -- .docs/tareas/<ID>-<tema>.md`, y metela en tu primer commit
