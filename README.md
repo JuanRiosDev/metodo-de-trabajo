@@ -115,8 +115,8 @@ No vienen en el kit: se instalan por repo con `npx skills` (el CLI que fija vers
 ## Mantener el kit
 
 Cuando un proyecto paga una trampa nueva o mejora un paso, traelo acá: a la skill que corresponda en
-`plantilla/` y, si cambia el método, a "El método en una página". Cuando sale un modelo nuevo, los IDs
-se cambian en "Modelos" de `plantilla/CLAUDE.md`, y la versión mínima de Claude Code, acá y en el paso
-"Modelos" de `adoptar-metodo`. Los repos ya instalados no se actualizan solos: se copia el archivo
-cambiado, conservando lo que `/adoptar-metodo` adaptó en él (comparalo antes con la copia del repo), y se borra lo que el
-kit borró. Ver `CLAUDE.md` de esta carpeta.
+`plantilla/` y, si cambia el método, a "El método en una página". Cuando sale un modelo nuevo, los
+IDs se cambian en "Modelos" de `plantilla/CLAUDE.md`, y la versión mínima de Claude Code, acá y en
+el paso "Modelos" de `adoptar-metodo`. Los repos ya instalados no se actualizan solos: se copia el
+archivo cambiado, conservando lo que `/adoptar-metodo` adaptó en él (comparalo antes con la copia
+del repo), y se borra lo que el kit borró. Ver `CLAUDE.md` de esta carpeta.

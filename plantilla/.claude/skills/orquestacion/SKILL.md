@@ -46,10 +46,10 @@ falta un commit, mirá el `git log` de la rama. `ListAgents` muestra el estado d
 nube; "waiting on a human" puede ser un turno terminado o una sesión cortada, y lo aclara la rama.
 Para mandarle algo a una que sigue viva: `claude -p "<mensaje>" --cloud <id-de-la-sesión>`.
 
-**Retomar una sesión cortada:** lanzá otra cuyo prompt diga que haga
-`git reset --hard origin/<rama vieja>` en su rama asignada y siga desde ahí. Ese
-lanzador se escribe a mano: en ASCII, porque PowerShell 5.1 rompe los acentos de un `.ps1` sin BOM. La PR nombra las dos
-sesiones. Comprobá que la rama vieja quedó contenida con `git merge-base --is-ancestor`.
+**Retomar una sesión cortada:** lanzá otra cuyo prompt diga que haga `git reset --hard origin/<rama
+vieja>` en su rama asignada y siga desde ahí. Ese lanzador se escribe a mano: en ASCII, porque
+PowerShell 5.1 rompe los acentos de un `.ps1` sin BOM. La PR nombra las dos sesiones. Comprobá que
+la rama vieja quedó contenida con `git merge-base --is-ancestor`.
 
 ## Al cerrar cada paso
 
