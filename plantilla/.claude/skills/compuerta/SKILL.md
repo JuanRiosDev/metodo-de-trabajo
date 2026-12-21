@@ -25,15 +25,14 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
    - Siempre `/code-review high --include-nits <pr>`, o `xhigh` si toca la invariante crítica de
      `CLAUDE.md`, auth o permisos. Sin `--include-nits` los hallazgos menores no salen, y no llegan a
      la tabla de deuda.
-   - Si Claude escribió algo, también la del primero de esta lista que no haya escrito nada: Codex (si
-     hay), Fable (si el plan lo incluye sin gastar créditos de uso), Opus, Sonnet. Si no queda
-     ninguno, la revisa una persona antes del merge.
+   - Si Claude escribió algo, también la del primero de esta lista que no haya escrito nada: Fable
+     (si el plan lo incluye sin gastar créditos de uso), Opus, Sonnet. Si no queda ninguno, la revisa
+     una persona antes del merge.
 
-   Ese segundo revisor trabaja sobre un clon de la rama y en segundo plano, con el foco en la
-   invariante crítica si la PR la toca y en lo que la PR dice cerrar:
-   `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>`. Codex, con
-   `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`;
-   un modelo de Claude, como subagente de solo lectura.
+   Ese segundo revisor es un subagente de solo lectura que trabaja sobre un clon de la rama y en
+   segundo plano, con el foco en la invariante crítica si la PR la toca y en lo que la PR dice
+   cerrar:
+   `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>`.
 
    Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también

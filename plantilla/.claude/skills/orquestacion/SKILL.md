@@ -21,8 +21,6 @@ Los scripts están junto a este archivo (`.claude/skills/orquestacion/`).
   alias.
 - Como mucho **dos en la nube a la vez**, escalonadas: el límite de uso es uno solo para todas,
   incluida la que coordina, y cuando se llena corta todo a mitad de camino.
-- **Codex** suma una tarea más en paralelo, si hay: no gasta ese límite. La ficha que el plan le
-  asigna va por la skill `delegar-codex`, con su zona como las demás.
 - Los arreglos chicos van **juntos en una sesión**, no una sesión por PR.
 - Las sesiones se lanzan a mano con `claude --cloud`; las rutinas programadas no, porque se cortan al
   tope de uso extra sin dejar commits.

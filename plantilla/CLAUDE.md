@@ -55,11 +55,11 @@ levantá el sistema y probá el flujo afectado antes de darlo por terminado.
 ## Modelos
 
 **Plan:** <!-- COMPLETAR: el plan de Claude de quien coordina (Pro, Max, …), si tiene Fable (en
-`/model`, y si su fila dice "Requires usage credits", se cobra de los créditos de uso) y si hay Codex
-con sesión iniciada. Si el plan cambia, se cambia esta línea: las reglas de abajo dependen de ella. -->
+`/model`, y si su fila dice "Requires usage credits", se cobra de los créditos de uso). Si el plan
+cambia, se cambia esta línea: las reglas de abajo dependen de ella. -->
 
 El modelo se elige por lo que pide la tarea, no por ahorrar: el límite del plan está para usarlo.
-Vale para las sesiones en la nube, los subagentes, las auditorías y lo que se delega a Codex.
+Vale para las sesiones en la nube, los subagentes y las auditorías.
 
 - **Opus** (`claude-opus-5-6`) por defecto, también para la auditoría de seguridad.
 - **Fable** (`claude-fable-5-2`), si el plan lo tiene, para lo más difícil: la invariante crítica,
@@ -67,11 +67,8 @@ Vale para las sesiones en la nube, los subagentes, las auditorías y lo que se d
   con Opus. Sin Fable en el plan, todo esto va con Opus.
 - **Sonnet** (`claude-sonnet-5-6`) como revisor, cuando la skill `compuerta` lo elige. Para programar,
   solo si el usuario lo pide.
-- **Codex**, si hay: programa lo que se le delega (skill `delegar-codex`) y revisa en la compuerta lo
-  que escribió Claude. Gasta el límite de ChatGPT, no el de Claude. Su modelo más capaz y el esfuerzo
-  `high` van en `~/.codex/config.toml` (`model` y `model_reasoning_effort`).
-- **Esfuerzo** `high` también en Claude: lo fija `.claude/settings.json` para las sesiones del repo,
-  locales y en la nube.
+- **Esfuerzo** `high`: lo fija `.claude/settings.json` para las sesiones del repo, locales y en la
+  nube.
 - **Cambio de modelo a mitad de camino:** los filtros de cualquiera de los tres (sobre todo los de
   ciberseguridad) pueden pasar la sesión a un modelo anterior, y ahí se queda hasta un `/model`. El
   encabezado del archivo de decisiones (o del informe) nombra cada modelo que trabajó y desde qué
