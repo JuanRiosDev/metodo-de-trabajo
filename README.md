@@ -18,21 +18,22 @@ proyecto quedó afuera: en su lugar hay marcas `COMPLETAR` que se llenan con el 
    que nunca se recorta por velocidad y que la auditoría de seguridad revisa primero.
 4. **Fichas autosuficientes** en `.docs/tareas/`: el pedido completo para una sesión que trabaja sin
    nadie mirando, con su zona, un commit y un test por punto, y un archivo de decisiones.
-5. **Olas** de hasta dos sesiones en la nube, más una tarea para Codex (que no gasta el límite de
-   Claude), con zonas que no se pisan y los arreglos chicos juntos.
+5. **Olas** de hasta dos sesiones en la nube, con zonas que no se pisan y los arreglos chicos juntos.
 6. **El modelo por lo que pide la tarea, no por ahorrar:** Opus por defecto, Fable para lo más
-   difícil si el plan lo tiene, esfuerzo `high`. El plan se anota en `CLAUDE.md` y las reglas dependen
-   de él. Codex programa lo que se le delega y Claude lo revisa.
-7. **Compuerta** antes de cada merge: revisión verificada de un modelo distinto del que escribió
-   (Codex revisa lo de Claude y Claude lo de Codex), rondas apiladas con tope de dos, la combinación
-   con `main` probada sin checkout, la integración y el CI dos veces, el sistema levantado si toca el
-   arranque, y `main` igual al árbol probado.
+   difícil si el plan lo tiene, Sonnet solo como revisor, esfuerzo `high`. El plan se anota en
+   `CLAUDE.md` y las reglas dependen de él.
+7. **Compuerta** antes de cada merge: revisión verificada de un modelo distinto del que escribió,
+   rondas apiladas con tope de dos, la combinación con `main` probada sin checkout, la integración y
+   el CI dos veces, el sistema levantado si toca el arranque, y `main` igual al árbol probado.
 8. **Goals** con alcance, olas y una condición de cierre comprobable, arrancados con un texto que trae
    la autorización de merge por escrito.
 9. **Memoria al día** al cerrar cada tarea: estado, decisiones de producto, entorno y el progreso del
    goal, con fechas absolutas.
 
 ## Instalar en un repo
+
+Hace falta Claude Code 2.1.354 o más nuevo, la versión mínima para Opus 5.6 y Sonnet 5.6
+(`claude update`).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "<carpeta-del-kit>\instalar.ps1" `
@@ -49,12 +50,6 @@ una sola. Con `-SinMemoria` no se siembra nada (para un proyecto que ya tiene me
 Después, abrí Claude Code en el repo y escribí **`/adoptar-metodo`**: lee el código, llena cada
 `COMPLETAR`, te pregunta la invariante crítica, el plan de Claude y las decisiones de negocio, arma
 el ROADMAP inicial y deja la compuerta con los comandos del CI.
-
-**Codex (opcional, una vez por máquina):** `npm install -g @openai/codex`, `codex login` con la
-cuenta de ChatGPT, y en Claude Code `/plugin marketplace add openai/codex-plugin-cc`,
-`/plugin install codex@openai-codex`, `/reload-plugins` y `/codex:setup`. En `~/.codex/config.toml`
-van `model = "<el más capaz de Codex>"` y `model_reasoning_effort = "high"`. No actives el review gate
-del plugin (`--enable-review-gate`): revisa cada respuesta de Claude y agota el límite.
 
 ## Qué trae
 
@@ -83,13 +78,12 @@ memoria/                        plantillas de la memoria del proyecto
 | `escribir-ficha` | "escribe la ficha", "prepara la tarea para la nube" | Ficha en `.docs/tareas/` publicada en `docs/ficha-…` |
 | `compuerta` | "pasa la compuerta", "revisa esta PR", "¿se puede mergear?" | PR revisada, combinación con `main` probada, merge y comentario con los números |
 | `orquestacion` | "coordinar olas", "lanzar sesiones en la nube"; al ejecutar un goal | Sesiones en la nube lanzadas, seguidas y llevadas a la compuerta |
-| `delegar-codex` | "que lo programe Codex"; cuando una ola le asigna una ficha a Codex | Lo que programó Codex en un clon, revisado por Claude y en una PR |
 
 Un repo que no usa sesiones en la nube se queda sin `orquestacion`, `planear-goal` y el hook de
-arranque, y uno sin Codex, sin `delegar-codex` (lo resuelve `/adoptar-metodo`); la compuerta, las
-fichas y las auditorías siguen sirviendo.
+arranque (lo resuelve `/adoptar-metodo`); la compuerta, las fichas y las auditorías siguen
+sirviendo.
 
-Scripts (Git Bash, desde el repo):
+Scripts (desde el repo; los `.sh`, con Git Bash):
 
 - `escribir-ficha/ficha-rama.sh`: publica una ficha en su rama sin checkout.
 - `orquestacion/lanzar-nube.ps1`: arma el lanzador de una sesión en la nube y lo abre en su ventana.
@@ -97,8 +91,6 @@ Scripts (Git Bash, desde el repo):
 - `compuerta/combinacion.sh`: arma la combinación de una PR con `main` en una carpeta, sin checkout.
 - `compuerta/compuerta.sh` + `compuerta.pasos`: la batería sobre la combinación, con un log por paso.
 - `compuerta/ci-doble.sh`: el CI de una PR dos veces.
-- `delegar-codex/preparar-clon.sh`: el clon con la rama, la ficha y el prompt para Codex.
-- `delegar-codex/codex.sh`: llama al plugin de Codex (tareas y revisiones) desde una skill.
 
 ## Flujos típicos
 
@@ -107,8 +99,6 @@ Scripts (Git Bash, desde el repo):
 - **Una PR (de quien sea):** `compuerta` antes del merge.
 - **Una tarea en la nube:** `escribir-ficha`, después `orquestacion` para lanzarla y seguirla, y
   `compuerta` para su PR.
-- **Una tarea para Codex:** `escribir-ficha`, después `delegar-codex` (Codex programa en un clon,
-  Claude revisa y abre la PR), y `compuerta`.
 - **Un goal:** `planear-goal` en una sesión; pegás su texto de arranque en una sesión nueva desde el
   repo, y esa sesión coordina con `orquestacion` hasta la condición de cierre.
 
@@ -121,19 +111,12 @@ No vienen en el kit: se instalan por repo con `npx skills` (el CLI que fija vers
 |---|---|---|
 | `webapp-testing` | `anthropics/skills` · `skills/webapp-testing` | Probar la app levantada en el navegador con Playwright |
 | `use-railway` | `railwayapp/railway-skills` · `plugins/railway/skills/use-railway` | Deploy, logs y variables en Railway |
-| `git-workflow-and-versioning` | `addyosmani/agent-skills` · `skills/git-workflow-and-versioning` | Commits atómicos, partir un árbol desordenado |
-| `git-workflow` | `affaan-m/ecc` · `skills/git-workflow` | Ramas, Conventional Commits, conflictos |
-| `roadmap-update`, `sprint-planning`, `status-report`, `tech-debt` | `anthropics/knowledge-work-plugins` | Priorizar el roadmap, planear la semana, informe de avance, priorizar deuda |
-
-Para un stack TypeScript, ECC (`affaan-m/ecc`) trae agentes (`typescript-reviewer`,
-`database-reviewer`, `security-reviewer`, `architect`, `build-error-resolver`, `planner`), reglas y
-skills de stack (`database-migrations`, `postgres-patterns`, `docker-patterns`, `deployment-patterns`,
-`api-design`, `security-review`, `frontend-patterns`). Son genéricos: si un repo los usa, su
-`CLAUDE.md` dice dónde manda sobre ellos (por ejemplo, que `git checkout` para revisar una PR puede
-disparar hooks del repo).
 
 ## Mantener el kit
 
 Cuando un proyecto paga una trampa nueva o mejora un paso, traelo acá: a la skill que corresponda en
-`plantilla/` y, si cambia el método, a "El método en una página". Los repos ya instalados no se
-actualizan solos: se copia el archivo cambiado. Ver `CLAUDE.md` de esta carpeta.
+`plantilla/` y, si cambia el método, a "El método en una página". Cuando sale un modelo nuevo, los
+IDs se cambian en "Modelos" de `plantilla/CLAUDE.md`, y la versión mínima de Claude Code, acá y en
+el paso "Modelos" de `adoptar-metodo`. Los repos ya instalados no se actualizan solos: se copia el
+archivo cambiado, conservando lo que `/adoptar-metodo` adaptó en él (comparalo antes con la copia
+del repo), y se borra lo que el kit borró. Ver `CLAUDE.md` de esta carpeta.

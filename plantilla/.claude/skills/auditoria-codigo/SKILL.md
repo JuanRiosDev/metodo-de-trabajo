@@ -41,7 +41,7 @@ coincidencias triviales quedan fuera.
 
 En `audits/code-audit-<YYYY-MM-DD>.md`, con el mismo formato que `auditoria-seguridad`
 (`.claude/skills/auditoria-seguridad/SKILL.md`, sección "Formato del informe"): encabezado con fecha,
-commit y alcance, tabla por severidad, un bloque por hallazgo y "Sin verificar" al final. Se
+commit, modelo y alcance, tabla por severidad, un bloque por hallazgo y "Sin verificar" al final. Se
 priorizan los hallazgos que causan bugs sobre los de estilo.
 
 ## Terminado cuando

@@ -1,7 +1,7 @@
 # <ID> — decisiones
 
-> Sesión de <Claude Code en la nube | Claude Code local | Codex>, modelo <modelo exacto>, esfuerzo
-> <nivel>, <AAAA-MM-DD>:
+> Sesión de <Claude Code en la nube | Claude Code local>, modelo <modelo exacto; si cambió,
+> cada uno y desde qué commit>, esfuerzo <nivel>, <AAAA-MM-DD>:
 > <enlace a la sesión>. Rama `<rama>`, desde `<base>` (`<sha corto>`).
 > Ficha: `.docs/tareas/<ID>-<tema>.md`.
 
@@ -26,5 +26,5 @@ Cada punto trae lo que se eligió y por qué. La sección final tiene lo verific
 
 <!-- Cada ronda de revisión suma al final:
 ## <ID>.<n> — <título de la ronda>
-> Sesión …, modelo …, fecha, enlace, rama y base.
+> Sesión …, cada modelo que escribió, fecha, enlace, rama y base.
 (los mismos bloques: un punto por hallazgo, "verificado en esta sesión" y "sin probar") -->

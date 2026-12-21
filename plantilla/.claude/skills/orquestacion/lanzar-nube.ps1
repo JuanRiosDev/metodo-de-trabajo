@@ -7,9 +7,10 @@ El prompt se escribe en ASCII (sin tildes) y el lanzador con BOM, para que Power
 Uso:
   powershell -ExecutionPolicy Bypass -File lanzar-nube.ps1 -Repo C:\ruta\repo -Id P.28 `
     -Tema "que ningun listado traiga todo" -RamaFicha docs/ficha-p28 `
-    -ArchivoFicha .docs/tareas/P28-paginacion.md -Modelo claude-opus-5-5 `
+    -ArchivoFicha .docs/tareas/P28-paginacion.md -Modelo <ID> `
     [-Base claude/p28-paginacion-abc123] [-Salida C:\carpeta] [-SoloGenerar]
 
+-Modelo: un ID exacto de "Modelos" en el CLAUDE.md del repo; con otro, corta sin abrir nada.
 -Base: para una ronda de revision, la rama de la PR revisada (sin origin/).
 -SoloGenerar: escribe el lanzador y no lo abre.
 #>
@@ -19,8 +20,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Tema,
   [Parameter(Mandatory = $true)][string]$RamaFicha,
   [Parameter(Mandatory = $true)][string]$ArchivoFicha,
-  [ValidateSet('claude-sonnet-5-5', 'claude-opus-5-5', 'claude-fable-5-2')]
-  [string]$Modelo = 'claude-opus-5-5',
+  [Parameter(Mandatory = $true)][ValidatePattern('^claude-[a-z]+(-[0-9]+)+$')][string]$Modelo,
   [string]$Base = '',
   [string]$Salida = $env:TEMP,
   [switch]$SoloGenerar
@@ -39,6 +39,14 @@ function ConvertTo-Ascii([string]$texto) {
 }
 
 $Repo = (Resolve-Path $Repo).Path
+$reglas = Join-Path $Repo 'CLAUDE.md'
+$seccion = ''
+if ((Test-Path $reglas) -and [IO.File]::ReadAllText($reglas) -match '(?ms)^#{2,4} Modelos\s*$(.*?)(?=^#{1,4} |\z)') {
+  $seccion = $Matches[1]
+}
+if (-not $seccion.Contains('`' + $Modelo + '`')) {
+  throw "No encuentro el modelo $Modelo en una seccion titulada 'Modelos' de $reglas"
+}
 # Rama principal del repo (main o master): la que origin dice hoy, si no la que quedo registrada (si
 # existe), y si no main. El fetch va antes: set-head -a solo funciona si la rama nueva ya esta en
 # origin/. Sin red o sin git en el PATH de PowerShell, cae en lo siguiente en vez de cortar.
@@ -61,7 +69,8 @@ $prompt = "Ejecuta la tarea $Id ($Tema). La ficha NO esta en ${principal}: esta 
   "Traela con: git fetch origin $RamaFicha y luego git checkout origin/$RamaFicha -- $ArchivoFicha, " +
   "y metela en tu primer commit. La ficha es el pedido completo: $origen. No toques ROADMAP.md. " +
   "Hace commits chicos y pushea despues de cada uno. Segui CLAUDE.md para la entrega en la nube."
-$prompt = ConvertTo-Ascii $prompt
+# Sin comillas dobles: PowerShell 5.1 las pierde al pasar el prompt a claude.
+$prompt = (ConvertTo-Ascii $prompt) -replace '"', ''
 
 $nombre = 'nube-' + (($Id -replace '[^A-Za-z0-9]', '').ToLower()) + '.ps1'
 $archivo = Join-Path $Salida $nombre

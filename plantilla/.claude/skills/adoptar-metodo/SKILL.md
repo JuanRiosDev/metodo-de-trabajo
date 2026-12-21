@@ -47,12 +47,9 @@ proyecto. Esta skill las llena a partir del código y de lo que el usuario decid
    `.claude/hooks/cloud-session-start.sh` (dependencias, servicios, variables, migraciones, datos de
    prueba). Si no, borrá el hook, su entrada en `.claude/settings.json`, la sección "Sesiones en la
    nube" de `CLAUDE.md` y las skills `orquestacion` y `planear-goal`.
-8. **Modelos:** preguntá el plan de Claude (Pro, Max, …) y si tiene Fable (su fila en `/model`), y
-   llená la línea "Plan" de "Modelos" en `CLAUDE.md`. Para Codex, corré
-   `bash .claude/skills/delegar-codex/codex.sh setup`. Si está listo, comprobá que
-   `~/.codex/config.toml` tenga `model_reasoning_effort = "high"` y en `model` el modelo de Codex que
-   el usuario elija como el más capaz; si falta, proponé la línea. Si el usuario no usa Codex, borrá
-   la skill `delegar-codex` y la línea de Codex de "Modelos".
+8. **Modelos:** comprobá que `claude --version` sea 2.1.354 o más nueva (la mínima para Opus 5.6 y
+   Sonnet 5.6; si no, `claude update`). Preguntá el plan de Claude (Pro, Max, …) y si tiene Fable
+   (su fila en `/model`), y llená la línea "Plan" de "Modelos" en `CLAUDE.md`.
 9. **ROADMAP inicial:** corré la skill `organizar-proyecto`. Sin informes en `audits/`, la tabla de
    deuda queda vacía y el resumen propone correr las dos auditorías.
 10. **Memoria del proyecto:** la carpeta de memoria de esta sesión es la que dice tu system prompt, y

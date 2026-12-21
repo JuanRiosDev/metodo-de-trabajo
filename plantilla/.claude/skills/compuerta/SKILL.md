@@ -19,27 +19,38 @@ con merge commit, sin push directo a `main`, sin force push y sin borrar ramas.
 
 ## Pasos
 
-1. **Revisión** de un modelo distinto del que escribió la PR (lo dice el encabezado de su archivo de
-   decisiones):
-   - `/code-review high`, o `xhigh` si toca la invariante crítica de `CLAUDE.md`, auth o permisos.
-   - Si la escribió Claude y hay Codex ("Modelos" en `CLAUDE.md`), también la revisión adversarial
-     de Codex, sobre un clon de la rama y en segundo plano mientras corre la otra:
-     `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>` y
-     `bash .claude/skills/delegar-codex/codex.sh adversarial-review --wait --cwd <carpeta> --base origin/<base> "<foco>"`,
-     con el foco en la invariante crítica si la toca y en lo que la PR dice cerrar.
+1. **Revisión**, con al menos un revisor que no haya escrito nada de la PR. Quién escribió lo dice el
+   archivo de decisiones, en su encabezado y en el de cada ronda; sin ese archivo, los
+   `Co-Authored-By` de los commits, y si no alcanza, el usuario.
+   - Siempre `/code-review high --include-nits --include-pre-existing <pr>`, o `xhigh` si toca la
+     invariante crítica de `CLAUDE.md`, auth o permisos. Sin esas opciones, los hallazgos menores y los
+     bugs anteriores a la PR no salen, y no llegan a la tabla de deuda. Una lista larga puede venir
+     cortada: el límite deja afuera primero a los menores.
+   - Si Claude escribió algo, también la del primero de esta lista que no haya escrito nada: Fable
+     (si el plan lo incluye sin gastar créditos de uso), Opus, Sonnet. Si no queda ninguno, la revisa
+     una persona antes del merge.
 
-   Cada hallazgo, de Claude o de Codex, se verifica leyendo el código antes de actuar, y en ejecución
+   Ese segundo revisor es un subagente de solo lectura que trabaja sobre un clon de la rama y en
+   segundo plano, con el foco en la invariante crítica si la PR la toca y en lo que la PR dice
+   cerrar:
+   `git clone -q --branch <rama> "$(git remote get-url origin)" <carpeta-en-el-scratchpad>`.
+   Revisa `git diff origin/<base de la PR>...HEAD` y dice con qué modelo terminó: si un filtro lo pasó
+   a uno que escribió la PR, la revisión se repite con el siguiente de la lista.
+
+   Cada hallazgo, venga de quien venga, se verifica leyendo el código antes de actuar, y en ejecución
    si es de comportamiento en ejecución: una sospecha que no se reproduce no se arregla. Mirá también
    `git diff --stat`: tokens, reportes de cobertura y builds no van.
 2. **Qué bloquea:** un Crítico, un Alto, o un Medio que rompe lo que la PR cierra. El resto va a la
    tabla de deuda de `ROADMAP.md`, con su motivo en el `*-decisiones.md` de la tarea.
 3. **Rondas:** el arreglo de lo que bloquea va en una PR apilada (`<ID>.1`) sobre la rama de la PR,
    con su ficha de revisión (skill `escribir-ficha`), con **tope de dos rondas**. Lo que deja la
-   segunda lo arregla quien coordina en una `<ID>.3`, o va a la deuda.
+   segunda lo arregla quien coordina en una `<ID>.3`, sumando su modelo al archivo de decisiones, o va a
+   la deuda.
 4. **Combinación con `main`**, sin checkout ni worktree (los hooks de git del repo pueden correr al
    cambiar de rama, también dentro de un worktree):
    `bash .claude/skills/compuerta/combinacion.sh <rama> <carpeta-en-el-scratchpad>`. Imprime el
-   árbol combinado: anotalo. La primera vez, instalá las dependencias en esa carpeta.
+   árbol combinado: anotalo. La primera vez, instalá las dependencias en esa carpeta y copiá los
+   `.env` del repo sin imprimirlos.
 5. **Batería** sobre esa carpeta:
    `bash .claude/skills/compuerta/compuerta.sh <carpeta> <carpeta-de-logs>`, con los pasos de
    `compuerta.pasos` (los del CI, con la integración dos veces). Una sola batería a la vez.
@@ -68,4 +79,3 @@ Cada paso tiene su resultado en el comentario de la PR (o su motivo para no apli
 - **Cortar una batería en segundo plano** con `TaskStop` mata solo el paso en curso y el script sigue:
   buscá el proceso del script y sus hijos (`ps -ef | grep compuerta`) y matalos por PID antes de
   relanzar.
-- El `.env` de la carpeta de combinación se copia sin imprimirlo.
