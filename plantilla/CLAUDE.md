@@ -50,7 +50,8 @@ levantá el sistema y probá el flujo afectado antes de darlo por terminado.
   archivo o commit que nombres con su frase de qué es o qué cambió.
 - **Al cerrar una tarea**, poné al día lo que cambió: `ROADMAP.md` (con la evidencia) y la memoria del
   proyecto (`estado-actual.md`, y el progreso del goal si hay uno en curso), con fechas absolutas.
-  El resumen dice qué memoria se tocó.
+  El resumen dice qué memoria se tocó. Si trabajás con una ficha, de esto se encarga quien coordina:
+  lo tuyo queda en el archivo de decisiones.
 
 ## Modelos
 

@@ -46,7 +46,9 @@ proyecto. Esta skill las llena a partir del código y de lo que el usuario decid
 7. **Nube:** preguntá si el proyecto va a usar sesiones en la nube. Si sí, adaptá
    `.claude/hooks/cloud-session-start.sh` (dependencias, servicios, variables, migraciones, datos de
    prueba). Si no, borrá el hook, su entrada en `.claude/settings.json`, la sección "Sesiones en la
-   nube" de `CLAUDE.md` y las skills `orquestacion` y `planear-goal`.
+   nube" de `CLAUDE.md` y las skills `orquestacion` y `planear-goal`, y ajustá lo que todavía la
+   nombre (`grep -rniw "nube" CLAUDE.md ROADMAP.md .claude .github`): las plantillas de
+   `escribir-ficha` remiten a esa sección para saber cómo se entrega.
 8. **Modelos:** comprobá que `claude --version` sea 2.1.354 o más nueva (la mínima para Opus 5.6 y
    Sonnet 5.6; si no, `claude update`). Preguntá el plan de Claude (Pro, Max, …) y si tiene Fable
    (su fila en `/model`), y llená la línea "Plan" de "Modelos" en `CLAUDE.md`.
